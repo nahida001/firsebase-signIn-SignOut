@@ -27,15 +27,16 @@ const Login = () => {
          }).catch((error) => {
           // An error happened.
            console.log(error);
-           
+
        });
         }
     
     return (
         <div>
             <h1>Login</h1>
-            <button onClick={handleSignInGoogle}>SignInGoogle</button>
-            <button onClick={handleSignOut}>SignOut</button>
+            {
+                user ? <button onClick={handleSignOut}>SignOut</button>:<button onClick={handleSignInGoogle}>SignInGoogle</button> 
+            }
             {
                 user && <div>
                     <h3>{user.displayName}</h3>
